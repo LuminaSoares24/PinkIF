@@ -1,0 +1,63 @@
+<section class="conteudo">
+
+    <h2>Solicitações de reservas</h2>
+
+    {{#each reservas}}
+
+        <div class="card">
+
+            <h3>{{Espaco.nome}}</h3>
+
+            <p>
+                <strong>Aluno:</strong>
+                {{Usuario.nome}}
+            </p>
+
+            <p>
+                <strong>Data:</strong>
+                {{data}}
+            </p>
+
+            <p>
+                <strong>Horário:</strong>
+                {{horario}}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{status}}
+            </p>
+
+            {{#if (eq status "Pendente")}}
+
+                <form action="/reservas/status/{{id}}" method="POST">
+
+                    <button
+                        type="submit"
+                        name="status"
+                        value="Aprovada"
+                    >
+                        Aprovar
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="status"
+                        value="Rejeitada"
+                    >
+                        Rejeitar
+                    </button>
+
+                </form>
+
+            {{/if}}
+
+        </div>
+
+    {{else}}
+
+        <p>Nenhuma solicitação encontrada.</p>
+
+    {{/each}}
+
+</section>

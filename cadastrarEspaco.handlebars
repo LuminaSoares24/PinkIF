@@ -1,0 +1,33 @@
+<div class="formulario">
+
+    <h2>Cadastrar espaço</h2>
+
+    <form action="/espacos/cadastrar" method="POST">
+
+        <label>Nome do espaço:</label>
+        <input type="text" name="nome" required>
+
+        <label>Tipo:</label>
+        <select name="tipo" required>
+            <option value="">Selecione</option>
+            <option value="Sala">Sala</option>
+            <option value="Laboratório de informática">
+                Laboratório de informática
+            </option>
+        </select>
+
+        <label>Capacidade:</label>
+        <input type="number" name="capacidade" min="1" required>
+
+        <label>Descrição:</label>
+        <textarea name="descricao"></textarea>
+
+        <button type="submit">Salvar</button>
+
+    </form>
+
+    <p class="link-centro">
+        <a href="/inicio">Voltar</a>
+    </p>
+
+</div>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - Agendamento Escolar</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+
+    <header>
+        <h1>Agendamento Escolar</h1>
+
+        {{#if usuario}}
+            <nav>
+                <a href="/inicio">Início</a>
+
+                {{#if ehAdmin}}
+                    <a href="/reservas">Solicitações</a>
+                {{/if}}
+
+                <form action="/sair" method="POST">
+                    <button type="submit">Sair</button>
+                </form>
+            </nav>
+        {{/if}}
+    </header>
+
+    <main>
+        {{{body}}}
+    </main>
+
+</body>
+</html>

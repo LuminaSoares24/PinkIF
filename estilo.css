@@ -1,0 +1,170 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff7fa;
+    color: #333;
+}
+
+header {
+    background: #f3c6d5;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    color: #713c51;
+    margin-bottom: 12px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+nav a {
+    color: #713c51;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav form {
+    display: inline;
+}
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+h2 {
+    color: #713c51;
+    margin: 15px 0;
+}
+
+p {
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+.formulario {
+    background: white;
+    max-width: 420px;
+    margin: 35px auto;
+    padding: 25px;
+    border: 1px solid #edc5d3;
+    border-radius: 7px;
+}
+
+label {
+    display: block;
+    margin: 14px 0 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d9b6c2;
+    border-radius: 5px;
+    font-size: 14px;
+    background: white;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+button,
+.botao {
+    display: inline-block;
+    background: #f3c6d5;
+    color: #713c51;
+    border: 0;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-top: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+button:hover,
+.botao:hover {
+    background: #eab4c8;
+}
+
+.formulario button {
+    width: 100%;
+}
+
+.titulo-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #edc5d3;
+    border-radius: 7px;
+    padding: 18px;
+    margin: 14px 0;
+}
+
+.card h3 {
+    color: #a65375;
+    margin-bottom: 10px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.form-inline {
+    display: inline-block;
+}
+
+.link-centro {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.erro {
+    color: #b32648;
+    margin: 12px 0;
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-wrap: wrap;
+    }
+
+    main {
+        width: 95%;
+    }
+
+    .titulo-lista {
+        align-items: flex-start;
+    }
+}

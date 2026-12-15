@@ -1,0 +1,24 @@
+<div class="formulario">
+    <h2>Cadastro de aluno</h2>
+
+    {{#if erro}}
+        <p class="erro">{{erro}}</p>
+    {{/if}}
+
+    <form action="/cadastro" method="POST">
+        <label>Nome:</label>
+        <input type="text" name="nome" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Senha (mínimo 6 caracteres):</label>
+        <input type="password" name="senha" minlength="6" required>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <p class="link-centro">
+        <a href="/login">Voltar para o login</a>
+    </p>
+</div>

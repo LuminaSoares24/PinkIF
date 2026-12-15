@@ -1,0 +1,54 @@
+<div class="formulario">
+
+    <h2>Editar espaço</h2>
+
+    <form action="/espacos/editar/{{espaco.id}}" method="POST">
+
+        <label>Nome do espaço:</label>
+        <input
+            type="text"
+            name="nome"
+            value="{{espaco.nome}}"
+            required
+        >
+
+        <label>Tipo:</label>
+        <select name="tipo" required>
+
+            <option
+                value="Sala"
+                {{#if (eq espaco.tipo "Sala")}}selected{{/if}}
+            >
+                Sala
+            </option>
+
+            <option
+                value="Laboratório de informática"
+                {{#if (eq espaco.tipo "Laboratório de informática")}}selected{{/if}}
+            >
+                Laboratório de informática
+            </option>
+
+        </select>
+
+        <label>Capacidade:</label>
+        <input
+            type="number"
+            name="capacidade"
+            value="{{espaco.capacidade}}"
+            min="1"
+            required
+        >
+
+        <label>Descrição:</label>
+        <textarea name="descricao">{{espaco.descricao}}</textarea>
+
+        <button type="submit">Salvar alterações</button>
+
+    </form>
+
+    <p class="link-centro">
+        <a href="/inicio">Voltar</a>
+    </p>
+
+</div>

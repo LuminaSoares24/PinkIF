@@ -1,23 +1,103 @@
-<div class="formulario">
-    <h2>Login</h2>
-    <p>Entre no sistema de agendamento.</p>
+<section class="conteudo">
 
-    {{#if erro}}
-        <p class="erro">{{erro}}</p>
-    {{/if}}
+    <h2>Olá, {{usuario.nome}}!</h2>
+    <p>Bem-vindo ao sistema de agendamento escolar.</p>
 
-    <form action="/login" method="POST">
-        <label>Email:</label>
-        <input type="email" name="email" required>
+    <div class="titulo-lista">
+        <h2>Espaços cadastrados</h2>
 
-        <label>Senha:</label>
-        <input type="password" name="senha" required>
+        {{#if ehAdmin}}
+            <a class="botao" href="/espacos/cadastrar">
+                Cadastrar espaço
+            </a>
+        {{/if}}
+    </div>
 
-        <button type="submit">Entrar</button>
-    </form>
+    <div class="lista">
 
-    <p class="link-centro">
-        Não possui conta?
-        <a href="/cadastro">Cadastre-se</a>
-    </p>
-</div>
+        {{#each espacos}}
+            <div class="card">
+
+                <h3>{{nome}}</h3>
+
+                <p><strong>Tipo:</strong> {{tipo}}</p>
+
+                <p>
+                    <strong>Capacidade:</strong>
+                    {{capacidade}} pessoas
+                </p>
+
+                <p>{{descricao}}</p>
+
+                {{#if ../ehAdmin}}
+
+                    <a href="/espacos/editar/{{id}}">
+                        Editar
+                    </a>
+
+                    <form
+                        action="/espacos/excluir/{{id}}"
+                        method="POST"
+                        class="form-inline"
+                        onsubmit="return confirm('Deseja excluir este espaço?')"
+                    >
+                        <button type="submit">Excluir</button>
+                    </form>
+
+                {{else}}
+
+                    <form action="/reservas/cadastrar" method="POST">
+
+                        <input
+                            type="hidden"
+                            name="espacoId"
+                            value="{{id}}"
+                        >
+
+                        <label>Data:</label>
+                        <input type="date" name="data" required>
+
+                        <label>Horário:</label>
+                        <input type="time" name="horario" required>
+
+                        <button type="submit">
+                            Solicitar reserva
+                        </button>
+
+                    </form>
+
+                {{/if}}
+
+            </div>
+
+        {{else}}
+            <p>Nenhum espaço cadastrado.</p>
+        {{/each}}
+
+    </div>
+
+    {{#unless ehAdmin}}
+
+        <h2>Minhas reservas</h2>
+
+        {{#each reservas}}
+
+            <div class="card reserva">
+
+                <h3>{{Espaco.nome}}</h3>
+
+                <p><strong>Data:</strong> {{data}}</p>
+
+                <p><strong>Horário:</strong> {{horario}}</p>
+
+                <p><strong>Status:</strong> {{status}}</p>
+
+            </div>
+
+        {{else}}
+            <p>Você ainda não possui reservas.</p>
+        {{/each}}
+
+    {{/unless}}
+
+</section>

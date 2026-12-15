@@ -1,0 +1,23 @@
+<div class="formulario">
+    <h2>Login</h2>
+    <p>Entre no sistema de agendamento.</p>
+
+    {{#if erro}}
+        <p class="erro">{{erro}}</p>
+    {{/if}}
+
+    <form action="/login" method="POST">
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Senha:</label>
+        <input type="password" name="senha" required>
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p class="link-centro">
+        Não possui conta?
+        <a href="/cadastro">Cadastre-se</a>
+    </p>
+</div>
